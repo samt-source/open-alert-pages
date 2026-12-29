@@ -27,9 +27,15 @@
 <p class="note">Uses the FCC's official Wireless Emergency Alert templates, unchanged. English plus 11 of the FCC's 13 languages (Chinese in both scripts) and an ASL video link. Arabic and Hindi are not included yet (see README). Check every page before you publish it. Your agency is responsible for its alerts.</p>
 
 <fieldset>
-  <legend>Start</legend>
-  <label for="existing">Update an existing page <span class="hint">(optional: open a page you published before to change its status)</span></label>
-  <input id="existing" type="file" accept=".html,text/html">
+  <legend>What do you want to do?</legend>
+  <div class="checks">
+    <label><input type="radio" name="mode" id="modeNew" value="new" checked> Create a new alert page</label>
+    <label><input type="radio" name="mode" id="modeUpdate" value="update"> Update or lift a page I already published</label>
+  </div>
+  <div id="updateBox" hidden>
+    <label for="existing">Open the page file you published <span class="hint">(it stays on your computer; nothing is uploaded)</span></label>
+    <input id="existing" type="file" accept=".html,text/html">
+  </div>
   <p class="err" id="existingErr" aria-live="polite"></p>
 </fieldset>
 

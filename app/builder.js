@@ -68,6 +68,7 @@ async function sha256(text) {
 }
 
 function validate() {
+  if ($("modeUpdate").checked && !prior) return "Open the page file you published first.";
   const missing = [];
   for (const f of tpl.fields) {
     if (f === "url") continue;
@@ -220,6 +221,8 @@ $("build").addEventListener("click", build);
 $("dlPage").addEventListener("click", () => download(`${built.pageId}.html`, built.html, "text/html"));
 $("dlRecord").addEventListener("click", () => download(`${built.pageId}.r${built.record.revision}.record.json`, JSON.stringify(built.record, null, 2), "application/json"));
 $("existing").addEventListener("change", (e) => e.target.files[0] && openExisting(e.target.files[0]));
+$("modeUpdate").addEventListener("change", () => { $("updateBox").hidden = false; });
+$("modeNew").addEventListener("change", () => window.location.reload());
 for (const id of ["agency", "location", "time", "publisher", "reviewed", "pageurl"]) {
   $(id).addEventListener("input", () => { $("err").textContent = ""; });
 }
