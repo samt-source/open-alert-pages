@@ -18,7 +18,7 @@ const LANGS = {
   hi: { name: "हिन्दी", dir: "ltr" },
 };
 const STATUS_LABEL = { active: "Active", updated: "Updated", lifted: "Lifted" };
-const TOOL_VERSION = "0.1.0";
+const TOOL_VERSION = "0.2.0";
 
 let index = [];
 let tpl = null;
@@ -136,7 +136,7 @@ ${latestNote ? `<p><strong>Update:</strong> <span lang="en">${esc(latestNote)}</
 </main>
 <section class="history" lang="en"><h2>History</h2><ul>${history}</ul></section>
 <footer lang="en">
-<p>Alert wording: official FCC Wireless Emergency Alert templates (${esc(tpl.source.version)}), unchanged. Place names and times are shown in English. Arabic and Hindi versions are not yet available on this page.</p>
+<p>Alert wording: official FCC Wireless Emergency Alert templates (${esc(tpl.source.version)}), unchanged. Place names and times are shown in English. Arabic and Hindi text was transcribed from the FCC document images and has not yet been checked by a native speaker.</p>
 <p>Page ID ${esc(state.page_id)}. Made with <a href="https://github.com/samt-source/open-alert-pages">Open Alert Pages</a> ${TOOL_VERSION}.</p>
 <p class="noprint"><button onclick="window.print()">Print this page</button></p>
 </footer>

@@ -17,11 +17,13 @@
   ],
   "languages": [
     "en",
+    "ar",
     "zh-Hans",
     "zh-Hant",
     "fr",
     "de",
     "ht",
+    "hi",
     "it",
     "ko",
     "pt",
@@ -30,17 +32,16 @@
     "tl",
     "vi"
   ],
-  "excluded_languages": {
-    "ar": "PDF text layer is in visual (reversed) order",
-    "hi": "PDF text layer has broken glyph mapping"
-  },
+  "excluded_languages": {},
   "text": {
     "en": "[SENDING AGENCY]: An EXTREME WIND WARNING is in effect for [LOCATION] for the immediate danger of life-threatening winds until [TIME]. Take cover NOW in an interior room of a sturdy building, away from windows. Protect your head from flying objects. Do NOT go outside if the wind calms! Winds will quickly become dangerous again. [URL]",
+    "ar": "[SENDING AGENCY]: يسري التحذير من الرياح الشديدة على [LOCATION] بسبب الخطر المباشر للرياح التي تهدد الحياة حتى [TIME]. احتمِ الآن في غرفة داخلية لمبنى قوي، بعيدًا عن النوافذ. احمِ رأسك من الأشياء المتطايرة. لا تخرج في وقت سكون الرياح! ستصبح الرياح خطرة مرة أخرى بسرعة. [URL]",
     "zh-Hans": "[SENDING AGENCY]：当前就[LOCATION]危及生命的强风紧迫危险情况发布了强风警报，持续生效至[TIME]。请立即躲到坚固建筑物的室内房间里，远离窗户。保护头部免受飞扬物体的伤害。不要在强风平静时外出！风力很快就会再次变得危险。[URL]",
     "zh-Hant": "[SENDING AGENCY]：當前[LOCATION] 發佈了極端風警報，危及生命的危險狂風將持續至[TIME]。請立即躲到堅固建築物的房間內，遠離窗戶。保護您的頭部免受飛行物體傷害。請勿在強風暫時平靜時外出！風很快就會再次變得危險。[URL]",
     "fr": "[SENDING AGENCY] : un AVIS DE VENT EXTRÊME est en vigueur pour [LOCATION] en raison du danger immédiat de vents potentiellement mortels jusqu'à [TIME]. Mettez-vous à l'abri dès MAINTENANT dans une pièce intérieure d'un bâtiment robuste, loin des fenêtres. Protégez votre tête des objets volants. Ne sortez PAS à l’extérieur si le vent se calme ! Les vents sont susceptibles de redevenir dangereux rapidement. [URL]",
     "de": "[SENDING AGENCY] Eine WARNUNG VOR EXTREMEM WIND ist für [LOCATION] wegen lebensbedrohlichen Windstärken bis [TIME] in Kraft. Suchen Sie JETZT Schutz in einen Innenraum eines stabilen Gebäudes, entfernt von Fenstern. Schützen Sie Ihren Kopf vor umherfliegenden Gegenständen. Gehen Sie NICHT ins Freie, wenn der Wind nachlässt. Der Wind wird schnell wieder gefährlich werden. [URL]",
     "ht": "[SENDING AGENCY]: YON AVÈTISMAN POU VAN EKSTRÈM ki an vigè nan [LOCATION] pou danje imedyat van k ap menase lavi jiska [TIME]. Pran abri kounye a nan yon chanm enteryè nan yon bilding ki solid, lwen fenèt yo. Pwoteje tèt ou kont objè k ap vole yo. PA soti deyò si van an kalme! Nan van yo pral vin danjere byen vit ankò. [URL]",
+    "hi": "[SENDING AGENCY]: [LOCATION] में [TIME] तक जानलेवा हवा के तत्काल खतरे के लिए अत्यधिक तेज़ हवा की चेतावनी प्रभावी है। अभी किसी मज़बूत इमारत के अंदरूनी कमरे में खिड़कियों से दूर आश्रय लें। उड़ती हुई चीज़ों से अपने सिर को बचाएं। हवाएं शांत होने पर बाहर न जाएं! हवाएं फिर से तेज़ी से खतरनाक हो जाएंगी। [URL]",
     "it": "[SENDING AGENCY]: Un AVVISO DI VENTO ESTREMO è in vigore per [LOCATION] fino alle [TIME], con pericolo immediato di raffiche di vento potenzialmente letali. Mettersi al riparo in QUESTO MOMENTO in una stanza cieca di un edificio resistente e lontano dalle finestre. Proteggersi da eventuali oggetti volanti. NON recarsi all’aperto fino a quando il vento non si sarà calmato! Raffiche di vento si verificano all’improvviso anche dopo periodi di calma. [URL]",
     "ko": "[SENDING AGENCY]: [LOCATION]에역에 [TIME]까지 생명을 위협하는 즉각적이며 강력한 바람의 위험으로 인해 강풍 경보가 발효 중입니다. 지금 튼튼한 건물 안에서 창문에서 멀리 떨어진 실내로 대피하십시오. 날아오는 물체로부터 머리를 보호하십시오. 허리케인의 눈이 고요할 때라도 외출을 삼가하십시오! 바람은 금방 다시 위험해질 수 있습니다. [URL]",
     "pt": "[SENDING AGENCY]: Um AVISO DE VENTOS EXTREMOS está em vigor para [LOCATION] pelo perigo imediato de ventos potencialmente fatais até [TIME]. Proteja-se AGORA em uma sala no interior de um prédio seguro, longe das janelas. Proteja sua cabeça de objetos voadores. NÃO saia do abrigo se o vento acalmar! Os ventos rapidamente se tornarão perigosos novamente. [URL]",
@@ -49,7 +50,10 @@
     "tl": "[SENDING AGENCY]: May bisa ang BABALA SA MATINDING HANGIN para sa [LOCATION] dahil sa agarang panganib ng mga hanging nagbabanta sa buhay hanggang [TIME]. Magtago NGAYON sa isang panloob na kuwarto ng isang matibay na gusali, malayo sa mga bintana. Protektahan ang iyong ulo mula sa mga lumilipad na bagay. HUWAG lumabas kapag kumalma ang hangin! Mabilis na magiging mapanganib muli ang hangin. [URL]",
     "vi": "[SENDING AGENCY]: CẢNH BÁO GIÓ CỰC MẠNH có hiệu lực tại [LOCATION] vì nguy cơ gió mạnh có thể gây nguy hiểm đến tính mạng cho đến [TIME]. Hãy ẩn ngay trong một căn phòng của tòa nhà kiên cố và xa cửa sổ. Hãy bảo vệ đầu của bạn tránh những vật thể bay. KHÔNG ra khỏi nhà nếu trời lặng gió! Gió sẽ nhanh chóng nguy hiếm trở lại. [URL]"
   },
-  "source_notes": [],
+  "source_notes": [
+    "ar: transcribed from FCC PDF page images (OCR plus manual review); native speaker review recommended",
+    "hi: transcribed from FCC PDF page images (OCR plus manual review); native speaker review recommended"
+  ],
   "asl": {
     "video_url": "https://youtu.be/IcCymJHZmlE",
     "source": "https://www.fcc.gov/sites/default/files/WEA-Multilingual-Fillable-Alert-Templates-Guidance-2025.pdf",

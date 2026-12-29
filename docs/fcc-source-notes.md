@@ -19,9 +19,11 @@ Found while importing the FCC file "Required Multilingual Wireless Emergency Ale
 - German storm surge warning contains "zuwerden" (likely "zu werden").
 - Some translations write "[ URL]" with a space inside the brackets; the tool treats it as [URL].
 
-## Not imported
+## Arabic and Hindi (transcribed, not read from the text layer)
 
-- **Arabic:** the PDF text layer stores Arabic in visual (reversed) order, so it cannot be copied reliably.
-- **Hindi:** the PDF text layer maps several Devanagari glyphs incorrectly (for example the vowel sign i), so it cannot be copied reliably.
+- **Arabic:** the PDF text layer stores Arabic in visual (reversed) order and breaks ligatures, so it cannot be copied. The text in `templates/transcribed/ar.json` was transcribed from 400 dpi images of each table cell and checked word by word against Tesseract OCR.
+- **Hindi:** the PDF text layer maps several Devanagari glyphs incorrectly (for example the vowel sign i). The text in `templates/transcribed/hi.json` was transcribed the same way.
+- Source typos are kept as printed: Hindi tornado emergency repeats "से से"; Hindi storm surge writes "बचनेके" with no space; Hindi boil water writes "फार्मूल" in its second use.
+- Arabic and Tagalog 911 outage text include [TIME] although English does not, so the builder asks for a time on that alert.
+- Native speaker review of Arabic and Hindi is recommended before an agency relies on them.
 
-Both will be added when a verified Unicode source is available.

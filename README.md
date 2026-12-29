@@ -2,7 +2,7 @@
 
 A free, open source tool for local emergency managers. It turns the FCC's official Wireless Emergency Alert (WEA) templates into a translated alert page that your alert can link to, keeps one link through updates until the alert is lifted, and writes an audit record of exactly what the public was shown.
 
-Status: v0.1.0, working prototype. Test it in an exercise before using it for a real alert.
+Status: v0.2.0, working prototype. Test it in an exercise before using it for a real alert.
 
 **Try it online:** https://sysfleets.com/open-alert-pages/ (builder and demo pages for all 18 alert types)
 
@@ -10,12 +10,12 @@ Status: v0.1.0, working prototype. Test it in an exercise before using it for a 
 
 1. **Pick one of the 18 FCC alert types,** such as Boil water advisory or Flash flood warning.
 2. **Fill in the blanks in English:** sending agency, location, time. This follows the FCC's fillable templates.
-3. **Get one self-contained HTML page** with the FCC's wording in English and 11 of the FCC's 13 languages (Chinese in both Simplified and Traditional), a language menu, and the FCC's American Sign Language (ASL) video link.
+3. **Get one self-contained HTML page** with the FCC's wording in English and all 13 of the FCC's languages (Chinese in both Simplified and Traditional), a language menu, and the FCC's American Sign Language (ASL) video link.
 4. **Copy the page's address into your alert,** sent through your existing alert software. Nothing to integrate or replace.
 5. **Update the same page** when things change: reopen it, choose Updated or Lifted, add a note. The link stays the same and the page shows its history.
 6. **Keep the audit record.** Each revision produces a JSON record with the page's SHA-256 fingerprint, chained to the previous revision. `tools/verify_record.py` checks a page against its record.
 
-Languages included now: English, Chinese (Simplified), Chinese (Traditional), French, German, Haitian Creole, Italian, Korean, Portuguese, Russian, Spanish, Tagalog, Vietnamese. Arabic and Hindi are not included yet: the FCC PDF's text layer cannot be copied reliably for those scripts (see `docs/fcc-source-notes.md`).
+Languages included: English, Arabic, Chinese (Simplified), Chinese (Traditional), French, German, Haitian Creole, Hindi, Italian, Korean, Portuguese, Russian, Spanish, Tagalog, Vietnamese. The FCC PDF's text layer cannot be copied reliably for Arabic and Hindi, so those two were transcribed from page images of the same PDF and checked against OCR (`templates/transcribed/`). A native speaker review of those two is welcome (see `docs/fcc-source-notes.md`).
 
 ## Try it
 

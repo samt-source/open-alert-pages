@@ -16,7 +16,7 @@ EXPECTED_IDS = {
     "earthquake-warning", "fire-warning", "hazardous-materials-warning", "avalanche-warning",
     "boil-water-advisory", "911-outage",
 }
-REQUIRED_LANGS = ["en", "zh-Hans", "zh-Hant", "fr", "de", "ht", "it", "ko", "pt", "ru", "es", "tl", "vi"]
+REQUIRED_LANGS = ["en", "ar", "hi", "zh-Hans", "zh-Hant", "fr", "de", "ht", "it", "ko", "pt", "ru", "es", "tl", "vi"]
 KNOWN_PLACEHOLDERS = {"SENDING AGENCY", "LOCATION", "TIME", "URL"}
 
 

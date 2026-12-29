@@ -12,15 +12,18 @@
   "fields": [
     "agency",
     "location",
+    "time",
     "url"
   ],
   "languages": [
     "en",
+    "ar",
     "zh-Hans",
     "zh-Hant",
     "fr",
     "de",
     "ht",
+    "hi",
     "it",
     "ko",
     "pt",
@@ -29,17 +32,16 @@
     "tl",
     "vi"
   ],
-  "excluded_languages": {
-    "ar": "PDF text layer is in visual (reversed) order",
-    "hi": "PDF text layer has broken glyph mapping"
-  },
+  "excluded_languages": {},
   "text": {
     "en": "[SENDING AGENCY]: A 9-1-1 OUTAGE ALERT is in effect for [LOCATION]. Please contact police, fire, medical, or other emergency services directly at their local phone numbers in case of emergency. If you dial 9-1-1, you may not get help. [URL]",
+    "ar": "[SENDING AGENCY]: يسري تنبيه انقطاع خدمات الطوارئ (9-1-1) في [LOCATION] حتى [TIME]. يُرجى الاتصال بالشرطة أو الإطفاء أو الخدمات الطبية أو غيرها من خدمات الطوارئ مباشرة على أرقام هواتفهم المحلية في حالات الطوارئ. إذا اتصلت بالرقم 9-1-1، فقد لا تحصل على المساعدة. [URL]",
     "zh-Hans": "[SENDING AGENCY]：[LOCATION]发布了 9-1-1 故障警报，当前生效中。如果发生紧急情况，请直接拨打当地电话号码联系警察、消防、医疗或其他紧急服务部门。如果您拨打 9-1-1，则可能无法获得帮助。[URL]",
     "zh-Hant": "[SENDING AGENCY]：[LOCATION] 發佈了 9-1-1 故障警報 ，當前生效中。 如果發生緊急情況，請直接撥打當地電話號碼聯絡警察、消防、醫療或其他緊急服務部門。如果撥打 9-1-1，您可能得不到幫助。[URL]",
     "fr": "[SENDING AGENCY] : un AVIS D’INTERRUPTION DU 9-1-1 est en vigueur pour [LOCATION]. En cas d'urgence, veuillez contacter la police, les pompiers, les services médicaux ou tout autre service d'urgence directement en appelant leur numéro de téléphone local. Si vous composez le 9-1-1, vous risquez de ne pas obtenir d'aide. [URL]",
     "de": "[SENDING AGENCY] Ein 9-1-1-AUSFALLALARM ist für [LOCATION] in Kraft. Bitte wenden Sie sich in Notfällen direkt an die Polizei, die Feuerwehr, die Rettungsdienste oder andere Notdienste unter den jeweiligen örtlichen Telefonnummern. Wenn Sie 9-1-1 wählen, erhalten Sie möglicherweise keine Hilfe. [URL]",
     "ht": "[SENDING AGENCY]: Yon AVÈTISMAN ENTÈRIPSYON 9-1-1 nan zòn sa a [LOCATION]. Tanpri kontakte lapolis, ponpye, medikal, oswa lòt sèvis ijans dirèkteman nan nimewo telefòn lokal yo nan ka ijans. Si w rele 9-1-1, ou ka pa jwenn èd. [URL]",
+    "hi": "[SENDING AGENCY]: [LOCATION] में 9-1-1 सेवा में अवरोध का अलर्ट प्रभावी है। आपात स्थिति होने पर कृपया पुलिस, दमकल, चिकित्सा या अन्य आपात सेवाओं से सीधे उनके स्थानीय फ़ोन नंबर पर संपर्क करें। अगर आप 9-1-1 डायल करें, तो हो सकता है कि आपको मदद न मिले। [URL]",
     "it": "[SENDING AGENCY]: Un AVVISO DI INTERRUZIONE del servizio 9-1-1 è in vigore per [LOCATION]. In caso di emergenza, contattare la Polizia, i Vigili del Fuoco, i servizi medici o altri servizi di emergenza direttamente ai numeri di telefono locali. Il 9 -1-1 potrebbe non essere disponibile in caso di emergenza. [URL]",
     "ko": "[SENDING AGENCY]: [LOCATION]에 9-1-1 비상 경보가 발효 중입니다. 긴급 상황 발생 시 해당 지역 전화번호로 경찰서, 소방서, 의료 또는 기타 응급 서비스 기관에 직접 연락하십시오. 9-1-1에 전화해도 도움을 받지 못할 수도 있습니다. [URL]",
     "pt": "[SENDING AGENCY]: Um ALERTA DE INTERRUPÇÃO DO SERVIÇO 9-1-1 está em vigor para [LOCATION]. Em caso de emergência, entre em contato com a polícia, bombeiros, médicos ou outros serviços de emergência diretamente por meio dos seus números de telefone locais. É possível você não conseguir ajuda ao discar 9-1-1. [URL]",
@@ -48,7 +50,10 @@
     "tl": "[SENDING AGENCY]: May bisa ang ALERT SA PAGKWALA NG 9-1-1 sa [LOCATION] hanggang [TIME]. Pakikontak ang pulisya, bumbero, medikal, o iba pang mga serbisyong pang-emergency nang direkta sa kanilang mga lokal na numero ng telepono kung sakaling magkaroon ng emergency. Kung magda-dial ka sa 9-1-1, maaaring hindi ka makakuha ng tulong. [URL]",
     "vi": "[SENDING AGENCY]: CẢNH BÁO SẬP NGUỒN 9-1-1 có hiệu lực tại [LOCATION]. Vui lòng liên hệ trực tiếp số điện thoại địa phương với cảnh sát, cứu hỏa, y tế, hoặc các dịch vụ cấp cứu khác trong trường hợp khẩn cấp. Nếu gọi số 9-1-1 có thể bạn không được trợ giúp. [URL]"
   },
-  "source_notes": [],
+  "source_notes": [
+    "ar: transcribed from FCC PDF page images (OCR plus manual review); native speaker review recommended",
+    "hi: transcribed from FCC PDF page images (OCR plus manual review); native speaker review recommended"
+  ],
   "asl": {
     "video_url": "https://youtu.be/0lP6m5y_Ww8",
     "source": "https://www.fcc.gov/sites/default/files/WEA-Multilingual-Fillable-Alert-Templates-Guidance-2025.pdf",

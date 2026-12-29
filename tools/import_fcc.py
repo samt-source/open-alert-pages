@@ -10,9 +10,10 @@ Usage:
 
 The text is copied unchanged except that line breaks inside a table cell are
 joined (with a space, or with nothing between CJK characters). Arabic and Hindi
-are NOT imported: the PDF text layer for those scripts is not reliable (visual
-order and broken glyph mapping), so those languages stay excluded until a
-verified Unicode source is available.
+are NOT read from the PDF text layer, which is unreliable for those scripts
+(visual order and broken glyph mapping). Their text comes from
+templates/transcribed/{ar,hi}.json, transcribed from page images of the same
+PDF and checked against OCR. Native speaker review is recommended.
 """
 import collections
 import hashlib
@@ -33,7 +34,12 @@ LANG_HDR = [
     ("Portuguese", "pt"), ("Russian", "ru"), ("Spanish", "es"), ("Tagalog", "tl"),
     ("Vietnamese", "vi"),
 ]
-EXCLUDED = {"ar": "PDF text layer is in visual (reversed) order", "hi": "PDF text layer has broken glyph mapping"}
+EXCLUDED = {}
+TRANSCRIBED = {
+    c: json.loads((ROOT / "templates" / "transcribed" / f"{c}.json").read_text(encoding="utf-8"))["text"]
+    for c in ("ar", "hi")
+}
+TRANSCRIBED_NOTE = "transcribed from FCC PDF page images (OCR plus manual review); native speaker review recommended"
 
 TEMPLATES = [
     ("tornado-emergency", "Tornado emergency", "https://youtu.be/nJWws8aNQ4M"),
@@ -119,12 +125,18 @@ def main(pdf_path):
     out_dir = ROOT / "templates"
     for tid, name, asl in TEMPLATES:
         en = data["en"][tid]
-        fields = [FIELD_MAP[p] for p in dict.fromkeys(re.findall(r"\[\s*([A-Z ]+?)\s*\]", en))]
+        all_ph = re.findall(r"\[\s*([A-Z ]+?)\s*\]", en)
+        for code in langs:
+            src = TRANSCRIBED[code][tid] if code in TRANSCRIBED else data.get(code, {}).get(tid, "")
+            all_ph += re.findall(r"\[\s*([A-Z ]+?)\s*\]", src)
+        # a field is asked for if any language's FCC text uses it, so no placeholder is left empty
+        order = ["SENDING AGENCY", "LOCATION", "TIME", "URL"]
+        fields = [FIELD_MAP[p] for p in order if p in set(all_ph)]
         text, notes = {}, []
         for code in langs:
             if code in EXCLUDED:
                 continue
-            t = data.get(code, {}).get(tid)
+            t = TRANSCRIBED[code][tid] if code in TRANSCRIBED else data.get(code, {}).get(tid)
             if not t:
                 raise SystemExit(f"missing {code} for {tid}")
             text[code] = t
@@ -132,6 +144,8 @@ def main(pdf_path):
             missing = [p for p in re.findall(r"\[\s*([A-Z ]+?)\s*\]", en) if p not in own]
             if missing:
                 notes.append(f"{code}: FCC text omits {', '.join(sorted(set(missing)))}")
+            if code in TRANSCRIBED:
+                notes.append(f"{code}: {TRANSCRIBED_NOTE}")
         doc = {
             "id": tid,
             "name": name,

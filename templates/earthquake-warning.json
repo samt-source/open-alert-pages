@@ -15,11 +15,13 @@
   ],
   "languages": [
     "en",
+    "ar",
     "zh-Hans",
     "zh-Hant",
     "fr",
     "de",
     "ht",
+    "hi",
     "it",
     "ko",
     "pt",
@@ -28,17 +30,16 @@
     "tl",
     "vi"
   ],
-  "excluded_languages": {
-    "ar": "PDF text layer is in visual (reversed) order",
-    "hi": "PDF text layer has broken glyph mapping"
-  },
+  "excluded_languages": {},
   "text": {
     "en": "EARTHQUAKE DETECTED! Drop, Cover, Hold On. Protect Yourself. [SENDING AGENCY] [URL]",
+    "ar": "تم اكتشاف زلزال! انحنِ أرضًا، واختبئ تحت غطاء، ولا تتحرك. احمِ نفسكِ. [SENDING AGENCY] [URL]",
     "zh-Hans": "检测到地震！请放下手中的一切、寻求掩护、坚持住。保护好自己。[SENDING AGENCY] [URL]",
     "zh-Hant": "偵測到地震！請放下手中的一切、尋求掩護、堅持住。保護自己。[SENDING AGENCY] [URL]",
     "fr": "TREMBLEMENT DE TERRE DÉTECTÉ ! Baissez-vous, couvrez-vous et tenez-vous bien. Protégez-vous. [SENDING AGENCY] [URL]",
     "de": "ERDBEBEN ERKANNT! Hinlegen, in Deckung gehen, festhalten. Schützen Sie sich. [SENDING AGENCY] [URL]",
     "ht": "TRANBLEMAN TÈ DETEKTE! Bese, kouvri, kenbe. Pwoteje tèt ou. [SENDING AGENCY] [URL]",
+    "hi": "भूकंप का पता चला है! नीचे झुक जाएं, कवर लें, वहीं रुके रहे। खुद की सुरक्षा करें। [SENDING AGENCY] [URL]",
     "it": "RILEVATO TERREMOTO! Stendersi sul pavimento, coprirsi e restare sul posto. Tenersi al sicuro. [SENDING AGENCY] [URL]",
     "ko": "지진 감지! 엎드립니다, 머리를 보호합니다, 신체를 지지합니다. 자신을 보호하십시오. [SENDING AGENCY] [URL]",
     "pt": "TERREMOTO DETECTADO! Abaixe-se, proteja-se e aguarde. [SENDING AGENCY] [URL]",
@@ -47,7 +48,10 @@
     "tl": "NAKA-DETECT NG LINDOL! Umupo, Magtakip, Kumapit. Protektahan ang Iyong Sarili. [SENDING AGENCY] [URL]",
     "vi": "Khi có ĐỘNG ĐẤT! Nằm xuống, Che chắn, Bám chặt. Tự bảo vệ [SENDING AGENCY] [URL]"
   },
-  "source_notes": [],
+  "source_notes": [
+    "ar: transcribed from FCC PDF page images (OCR plus manual review); native speaker review recommended",
+    "hi: transcribed from FCC PDF page images (OCR plus manual review); native speaker review recommended"
+  ],
   "asl": {
     "video_url": "https://youtu.be/s382YqfwVj0",
     "source": "https://www.fcc.gov/sites/default/files/WEA-Multilingual-Fillable-Alert-Templates-Guidance-2025.pdf",

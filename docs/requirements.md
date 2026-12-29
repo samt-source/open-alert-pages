@@ -5,7 +5,7 @@ Each requirement traces to its source. Status: planned unless noted.
 | ID | Requirement | Source | Status |
 |---|---|---|---|
 | R1 | Support the 18 FCC multilingual WEA alert types | FCC WEA multilingual implementation order (Federal Register, Dec 10, 2025) | Done: 18 of 18 |
-| R2 | Support English, the 13 FCC languages, and ASL | FCC WEA Third Report and Order (2023) | Partial: English plus 11 languages and ASL links; Arabic and Hindi pending a verified source |
+| R2 | Support English, the 13 FCC languages, and ASL | FCC WEA Third Report and Order (2023) | Done: English plus all 13 languages and ASL links; Arabic and Hindi transcribed from page images, native speaker review pending |
 | R3 | Keep fill-in fields (place, time) in English | FCC fillable template guidance | Done |
 | R4 | Publish translations on a web page linked from the alert | FCC guidance to alert originators | Done |
 | R5 | Use FCC wording unchanged; no machine translation of alert text | Project principle (accuracy, liability) | Done: tools/import_fcc.py, tests/check_templates.py |
