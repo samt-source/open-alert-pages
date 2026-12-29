@@ -51,7 +51,7 @@ function fill(text, values, asHtml, showBlanks) {
 async function loadIndex() {
   index = await (await fetch("../templates/index.json")).json();
   $("tpl").innerHTML = index.map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join("");
-  await loadTemplate(index.find((t) => t.id === "boil-water-advisory") ? "boil-water-advisory" : index[0].id);
+  await loadTemplate(index.find((t) => t.id === "test-alert") ? "test-alert" : index[0].id);
 }
 
 function pageLangs() {
@@ -68,10 +68,6 @@ function renderLangChoices() {
 
 function currentValues() {
   return { agency: $("agency").value.trim(), location: $("location").value.trim(), time: $("time").value.trim(), url: $("pageurl").value.trim() };
-}
-
-function plainText(l, values) {
-  return fill(tpl.text[l], values, false, true);
 }
 
 function refresh() {
@@ -99,13 +95,6 @@ function refresh() {
   const odd = [...new Set([...wea].filter((c) => !GSM.includes(c)))];
   if (odd.length) warns.push(`The English text contains characters some phones may not display: ${odd.map((c) => JSON.stringify(c)).join(" ")}`);
   $("warnings").innerHTML = warns.map((w) => `<li>${esc(w)}</li>`).join("");
-  // live preview with copy buttons
-  $("live").innerHTML = langs.map((l) => `
-<div class="lp" lang="${l}" dir="${LANGS[l].dir}">
-<h3>${esc(LANGS[l].name)}${l === "en" ? "" : ` <span class="hint" lang="en">(${esc(LANGS[l].en)})</span>`}</h3>
-<p>${fill(tpl.text[l], values, true, true)}</p>
-<button type="button" class="small" data-copy="${l}" lang="en">Copy</button>
-</div>`).join("");
 }
 
 async function copyText(text, what) {
@@ -254,8 +243,9 @@ async function build() {
     tool: state.tool,
   };
   built = { html, record, pageId };
-  $("preview").srcdoc = html;
   refresh();
+  $("err").textContent = "";
+  $("copyMsg").textContent = `Page built (revision ${record.revision}). Use Download page and Download record.`;
   $("dlPage").disabled = false;
   $("dlRecord").disabled = false;
 }
@@ -300,12 +290,4 @@ for (const id of ["agency", "location", "time", "publisher", "reviewed", "pageur
 $("langAll").addEventListener("click", () => { selected = new Set(tpl.languages); renderLangChoices(); refresh(); });
 $("langNone").addEventListener("click", () => { selected = new Set(["en"]); renderLangChoices(); refresh(); });
 $("copyWea").addEventListener("click", () => copyText($("wea").textContent, "the English text"));
-$("copyAll").addEventListener("click", () => {
-  const v = currentValues();
-  copyText(pageLangs().map((l) => `${l === "en" ? "English" : `${LANGS[l].en} (${LANGS[l].name})`}\n${plainText(l, v)}`).join("\n\n"), "all selected languages");
-});
-$("live").addEventListener("click", (e) => {
-  const l = e.target.dataset && e.target.dataset.copy;
-  if (l) copyText(plainText(l, currentValues()), LANGS[l].en);
-});
 loadIndex();

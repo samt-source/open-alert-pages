@@ -10,7 +10,7 @@ Status: v0.3.0, working prototype. Test it in an exercise before using it for a 
 
 1. **Pick one of the 18 FCC alert types,** such as Boil water advisory or Flash flood warning.
 2. **Fill in the blanks in English:** sending agency, location, time. This follows the FCC's fillable templates.
-   A live preview shows every language as you type, with blank fields highlighted, a character count for the English alert, and warnings where the FCC text leaves out a field. Each language has a Copy button for social media or your website, and you can choose which languages go on the page.
+   The builder shows the English alert text with a character count, warns where a field is blank or the FCC text leaves one out, and lets you choose which languages go on the page.
 3. **Get one self-contained HTML page** with the FCC's wording in English and all 13 of the FCC's languages (Chinese in both Simplified and Traditional), a language menu, and the FCC's American Sign Language (ASL) video link.
 4. **Copy the page's address into your alert,** sent through your existing alert software. Nothing to integrate or replace.
 5. **Update the same page** when things change: reopen it, choose Updated or Lifted, add a note. The link stays the same and the page shows its history.
