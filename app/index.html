@@ -35,6 +35,11 @@
   .small { padding: .35rem .8rem; font-size: .9rem; }
   .steps { list-style: none; padding: 0; margin: .75rem 0 0; font-size: .92rem; color: #333; }
   .steps li { margin: .25rem 0; }
+  details#allLangs { margin-top: 1rem; border: 1px solid #ccc; border-radius: 8px; padding: .5rem .9rem; }
+  details#allLangs summary { cursor: pointer; font-weight: 600; color: #0b57d0; }
+  #langText .lp { border-top: 1px solid #e3e3e3; padding: .4rem 0; }
+  #langText h3 { font-size: .95rem; margin: .2rem 0; }
+  #langText p { margin: .2rem 0 .4rem; }
   .small[aria-pressed] { border: 1px solid #888; border-radius: 4px; background: #f3f3f3; color: #1a1a1a; }
   .small[aria-pressed="true"] { background: #0b57d0; border-color: #0b57d0; color: #fff; font-weight: 600; }
   .warn { background: #fff8e1; border: 1px solid #e0b84c; border-radius: 8px; padding: .5rem .75rem .5rem 1.8rem; color: #5a4300; }
@@ -123,7 +128,12 @@
 <div class="row"><button type="button" class="small" id="copyWea">Copy English text</button></div>
 <ul class="warn" id="warnings" aria-live="polite"></ul>
 <p class="hint" id="copyMsg" aria-live="polite"></p>
+<details id="allLangs">
+  <summary>Show all languages</summary>
+  <p class="hint">The text that will be on the page, in each language you chose. Blank fields are highlighted.</p>
+  <div id="langText"></div>
+</details>
 
-<script src="builder.js?v=0.3.6"></script>
+<script src="builder.js?v=0.3.7"></script>
 </body>
 </html>

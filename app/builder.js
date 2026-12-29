@@ -18,7 +18,7 @@ const LANGS = {
   hi: { name: "हिन्दी", en: "Hindi", dir: "ltr" },
 };
 const STATUS_LABEL = { active: "Active", updated: "Updated", lifted: "Lifted" };
-const TOOL_VERSION = "0.3.6";
+const TOOL_VERSION = "0.3.7";
 
 let index = [];
 let tpl = null;
@@ -98,6 +98,12 @@ function refresh() {
   const odd = [...new Set([...wea].filter((c) => !GSM.includes(c)))];
   if (odd.length) warns.push(`The English text contains characters some phones may not display: ${odd.map((c) => JSON.stringify(c)).join(" ")}`);
   $("warnings").innerHTML = warns.map((w) => `<li>${esc(w)}</li>`).join("");
+  $("langText").innerHTML = langs.map((l) => `
+<div class="lp" lang="${l}" dir="${LANGS[l].dir}">
+<h3>${esc(LANGS[l].name)}${l === "en" ? "" : ` <span class="hint" lang="en">(${esc(LANGS[l].en)})</span>`}</h3>
+<p>${fill(tpl.text[l], values, true, true)}</p>
+</div>`).join("");
+  $("allLangs").querySelector("summary").textContent = `Show all languages (${langs.length})`;
 }
 
 async function copyText(text, what) {
