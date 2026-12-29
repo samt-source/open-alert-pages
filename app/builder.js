@@ -53,8 +53,12 @@ async function loadTemplate(id) {
   tpl = await (await fetch(`../templates/${id}.json`)).json();
   $("tpl").value = id;
   for (const f of ["agency", "location", "time"]) {
-    $(f).disabled = !tpl.fields.includes(f);
-    if ($(f).disabled) $(f).value = "";
+    const used = tpl.fields.includes(f);
+    $(f).disabled = !used;
+    if (!used) $(f).value = "";
+    const tag = $(`tag-${f}`);
+    tag.textContent = used ? "Required" : "Not used for this alert";
+    tag.className = used ? "tag req" : "tag na";
   }
 }
 
@@ -72,7 +76,7 @@ function validate() {
   const missing = [];
   for (const f of tpl.fields) {
     if (f === "url") continue;
-    if (!$(f).value.trim()) missing.push($(f).previousElementSibling.firstChild.textContent.trim().toLowerCase());
+    if (!$(f).value.trim()) missing.push({ agency: "sending agency", location: "location", time: "time" }[f]);
   }
   if (!$("publisher").value.trim()) missing.push("published by");
   if (missing.length) return `Enter ${missing.join(", ")} first.`;

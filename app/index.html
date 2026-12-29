@@ -20,11 +20,16 @@
   iframe { width: 100%; height: 520px; border: 1px solid #ccc; border-radius: 8px; margin-top: 1rem; }
   .checks label { font-weight: 400; display: flex; gap: .5rem; align-items: flex-start; }
   .checks input { width: auto; margin-top: .3rem; }
+  .tag { font-size: .75rem; font-weight: 600; padding: .05rem .4rem; border-radius: 4px; vertical-align: middle; }
+  .req { background: #fde7e9; color: #8a1020; }
+  .opt { background: #eef0f3; color: #3b4350; }
+  .na { background: #f3f3f3; color: #666; }
+  input:disabled { background: #f3f3f3; }
 </style>
 </head>
 <body>
 <h1>Build an alert page</h1>
-<p class="note">Uses the FCC's official Wireless Emergency Alert templates, unchanged. English plus 11 of the FCC's 13 languages (Chinese in both scripts) and an ASL video link. Arabic and Hindi are not included yet (see README). Check every page before you publish it. Your agency is responsible for its alerts.</p>
+<p class="note">Fields marked <span class="tag req">Required</span> must be filled before the page can be built. Uses the FCC's official Wireless Emergency Alert templates, unchanged. English plus 11 of the FCC's 13 languages (Chinese in both scripts) and an ASL video link. Arabic and Hindi are not included yet (see README). Check every page before you publish it. Your agency is responsible for its alerts.</p>
 
 <fieldset>
   <legend>What do you want to do?</legend>
@@ -33,7 +38,7 @@
     <label><input type="radio" name="mode" id="modeUpdate" value="update"> Update or lift a page I already published</label>
   </div>
   <div id="updateBox" hidden>
-    <label for="existing">Open the page file you published <span class="hint">(it stays on your computer; nothing is uploaded)</span></label>
+    <label for="existing">Open the page file you published <span class="tag req">Required</span> <span class="hint">(it stays on your computer; nothing is uploaded)</span></label>
     <input id="existing" type="file" accept=".html,text/html">
   </div>
   <p class="err" id="existingErr" aria-live="polite"></p>
@@ -41,36 +46,36 @@
 
 <fieldset>
   <legend>Alert</legend>
-  <label for="tpl">Alert type</label>
+  <label for="tpl">Alert type <span class="tag req">Required</span></label>
   <select id="tpl"></select>
-  <label for="agency">Sending agency <span class="hint">(English, as it appears in the alert)</span></label>
+  <label for="agency">Sending agency <span class="tag req" id="tag-agency">Required</span> <span class="hint">(English, as it appears in the alert)</span></label>
   <input id="agency" placeholder="Lynchburg Emergency Management" aria-describedby="err">
-  <label for="location">Location <span class="hint">(English)</span></label>
+  <label for="location">Location <span class="tag req" id="tag-location">Required</span> <span class="hint">(English)</span></label>
   <input id="location" placeholder="City of Lynchburg, ZIP codes 24501 and 24504" aria-describedby="err">
-  <label for="time">Time <span class="hint">(English, for example "5 PM Friday" or "further notice")</span></label>
+  <label for="time">Time <span class="tag req" id="tag-time">Required</span> <span class="hint">(English, for example "5 PM Friday" or "further notice")</span></label>
   <input id="time" placeholder="further notice" aria-describedby="err">
-  <label for="pageurl">Public address of this page <span class="hint">(where you will host it; used for [URL] and the record)</span></label>
+  <label for="pageurl">Public address of this page <span class="tag opt">Optional</span> <span class="hint">(where you will host it; fills [URL] and goes in the record; must start with https://)</span></label>
   <input id="pageurl" placeholder="https://www.example.gov/alerts/boil-water-2027-01-15.html">
 </fieldset>
 
 <fieldset>
   <legend>Status</legend>
-  <label for="status">Status</label>
+  <label for="status">Status <span class="tag req">Required</span></label>
   <select id="status">
     <option value="active">Active</option>
     <option value="updated">Updated</option>
     <option value="lifted">Lifted</option>
   </select>
-  <label for="update">Update note <span class="hint">(optional, shown in English only)</span></label>
+  <label for="update">Update note <span class="tag opt">Optional</span> <span class="hint">(shown in English only)</span></label>
   <textarea id="update" rows="2" placeholder="Bottled water is available at Miller Park, 2402 Park Ave."></textarea>
 </fieldset>
 
 <fieldset>
   <legend>Record</legend>
-  <label for="publisher">Published by <span class="hint">(role, for the audit record)</span></label>
+  <label for="publisher">Published by <span class="tag req">Required</span> <span class="hint">(role, for the audit record)</span></label>
   <input id="publisher" placeholder="Emergency Management Coordinator" aria-describedby="err">
   <div class="checks">
-    <label><input type="checkbox" id="reviewed" aria-describedby="err"> I checked the English text, location, time and status before publishing.</label>
+    <label><input type="checkbox" id="reviewed" aria-describedby="err"> I checked the English text, location, time and status before publishing. <span class="tag req">Required</span></label>
   </div>
 </fieldset>
 
