@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Alert Pages: create an alert page</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  label { display: block; margin-top: 1rem; font-weight: 600; }
+  input, select { width: 100%; padding: .5rem; font-size: 1rem; }
+  button { margin-top: 1.5rem; padding: .6rem 1.2rem; font-size: 1rem; }
+  .warn { background: #fff4e5; border: 1px solid #f0a020; padding: .75rem; margin: 1rem 0; }
+  #preview { border: 1px solid #ccc; padding: 1rem; margin-top: 1.5rem; }
+</style>
+</head>
+<body>
+<h1>Create an alert page</h1>
+<p class="warn">Scaffold only. Template text is placeholder until imported from the official FCC files. Do not use for real alerts.</p>
+
+<label for="tpl">Alert type</label>
+<select id="tpl"><option value="boil-water">Boil water notice</option></select>
+
+<div id="fields"></div>
+<button id="build" type="button">Build page</button>
+<p id="err" role="alert" style="color:#b00020"></p>
+<div id="preview" hidden></div>
+
+<script>
+const LANG_NAMES = { en:"English", ar:"العربية", "zh-Hans":"简体中文", "zh-Hant":"繁體中文", fr:"Français", de:"Deutsch", ht:"Kreyòl ayisyen", hi:"हिन्दी", it:"Italiano", ko:"한국어", pt:"Português", ru:"Русский", es:"Español", tl:"Tagalog", vi:"Tiếng Việt" };
+let tpl = null;
+
+async function load(id) {
+  const res = await fetch(`../templates/${id}.json`);
+  tpl = await res.json();
+  const box = document.getElementById("fields");
+  box.innerHTML = "";
+  for (const f of tpl.fields) {
+    box.insertAdjacentHTML("beforeend",
+      `<label for="f_${f.key}">${f.label} (English)</label><input id="f_${f.key}" placeholder="${f.example || ""}">`);
+  }
+}
+
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+
+function build() {
+  const err = document.getElementById("err");
+  err.textContent = "";
+  const values = {};
+  for (const f of tpl.fields) {
+    const v = document.getElementById(`f_${f.key}`).value.trim();
+    if (!v) { err.textContent = `Enter ${f.label.toLowerCase()} first.`; return; }
+    values[f.key] = v;
+  }
+  const fill = t => t.replace(/{([a-z_]+)}/g, (_, k) => esc(values[k] ?? ""));
+  let html = `<h2>${esc(tpl.name)}</h2><p><strong>Status:</strong> Active</p>`;
+  for (const lang of tpl.languages) {
+    html += `<section lang="${lang}"><h3>${LANG_NAMES[lang]}</h3><p>${fill(esc(tpl.text[lang]))}</p></section>`;
+  }
+  if (tpl.asl && tpl.asl.video_url) html += `<p><a href="${esc(tpl.asl.video_url)}">Watch in American Sign Language</a></p>`;
+  html += `<hr><small>Made with Open Alert Pages</small>`;
+  const out = document.getElementById("preview");
+  out.innerHTML = html;
+  out.hidden = false;
+}
+
+document.getElementById("tpl").addEventListener("change", e => load(e.target.value));
+document.getElementById("build").addEventListener("click", build);
+load("boil-water");
+</script>
+</body>
+</html>

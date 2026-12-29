@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/samt-source/open-alert-pages/templates/schema.json",
+  "title": "Open Alert Pages template",
+  "type": "object",
+  "required": ["id", "name", "source", "fields", "languages", "text"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string" },
+    "source": {
+      "type": "object",
+      "required": ["publisher", "document", "version", "imported"],
+      "properties": {
+        "publisher": { "const": "FCC" },
+        "document": { "type": "string" },
+        "url": { "type": "string" },
+        "version": { "type": "string" },
+        "imported": { "type": "boolean", "description": "true only when every text value was copied unchanged from the FCC file" }
+      }
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "label"],
+        "properties": {
+          "key": { "type": "string", "pattern": "^[a-z_]+$" },
+          "label": { "type": "string" },
+          "example": { "type": "string" }
+        }
+      }
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "enum": ["en", "ar", "zh-Hans", "zh-Hant", "fr", "de", "ht", "hi", "it", "ko", "pt", "ru", "es", "tl", "vi"]
+      }
+    },
+    "text": {
+      "type": "object",
+      "description": "Template wording per language. Fill-in placeholders use {key} and stay in English.",
+      "additionalProperties": { "type": "string" }
+    },
+    "asl": {
+      "type": "object",
+      "properties": { "video_url": { "type": "string" }, "terms_checked": { "type": "boolean" } }
+    }
+  }
+}

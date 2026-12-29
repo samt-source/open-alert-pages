@@ -1,0 +1,35 @@
+{
+  "id": "boil-water",
+  "name": "Boil water notice",
+  "source": {
+    "publisher": "FCC",
+    "document": "WEA multilingual fillable alert templates (to be imported)",
+    "url": "",
+    "version": "unset",
+    "imported": false
+  },
+  "fields": [
+    { "key": "area", "label": "Affected area", "example": "City of Lynchburg, zip codes 24501 and 24504" },
+    { "key": "until", "label": "Until", "example": "further notice" },
+    { "key": "agency", "label": "Issuing agency", "example": "Lynchburg Emergency Management" }
+  ],
+  "languages": ["en", "ar", "zh-Hans", "zh-Hant", "fr", "de", "ht", "hi", "it", "ko", "pt", "ru", "es", "tl", "vi"],
+  "text": {
+    "en": "PLACEHOLDER. Replace with the exact FCC English template. Area: {area}. Until: {until}. Issued by {agency}.",
+    "ar": "PLACEHOLDER: import FCC Arabic template",
+    "zh-Hans": "PLACEHOLDER: import FCC Simplified Chinese template",
+    "zh-Hant": "PLACEHOLDER: import FCC Traditional Chinese template",
+    "fr": "PLACEHOLDER: import FCC French template",
+    "de": "PLACEHOLDER: import FCC German template",
+    "ht": "PLACEHOLDER: import FCC Haitian Creole template",
+    "hi": "PLACEHOLDER: import FCC Hindi template",
+    "it": "PLACEHOLDER: import FCC Italian template",
+    "ko": "PLACEHOLDER: import FCC Korean template",
+    "pt": "PLACEHOLDER: import FCC Portuguese template",
+    "ru": "PLACEHOLDER: import FCC Russian template",
+    "es": "PLACEHOLDER: import FCC Spanish template",
+    "tl": "PLACEHOLDER: import FCC Tagalog template",
+    "vi": "PLACEHOLDER: import FCC Vietnamese template"
+  },
+  "asl": { "video_url": "", "terms_checked": false }
+}

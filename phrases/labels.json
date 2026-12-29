@@ -1,0 +1,20 @@
+{
+  "note": "Page labels and update phrases. Only English is filled in. Every other language must be professionally translated and reviewed before use; never machine translate.",
+  "reviewed": false,
+  "labels": {
+    "status_active": { "en": "Active" },
+    "status_updated": { "en": "Updated" },
+    "status_lifted": { "en": "Lifted" },
+    "last_updated": { "en": "Last updated" },
+    "what_to_do": { "en": "What to do" },
+    "issued_by": { "en": "Issued by" },
+    "asl_video": { "en": "Watch in American Sign Language" },
+    "choose_language": { "en": "Choose your language" }
+  },
+  "update_phrases": {
+    "advisory_lifted": { "en": "This advisory has been lifted." },
+    "bottled_water_at": { "en": "Bottled water is available at: {location}" },
+    "area_expanded": { "en": "The affected area has been expanded." },
+    "extended_until": { "en": "This advisory has been extended until {until}." }
+  }
+}
