@@ -18,7 +18,7 @@ const LANGS = {
   hi: { name: "हिन्दी", en: "Hindi", dir: "ltr" },
 };
 const STATUS_LABEL = { active: "Active", updated: "Updated", lifted: "Lifted" };
-const TOOL_VERSION = "0.3.3";
+const TOOL_VERSION = "0.3.4";
 
 let index = [];
 let tpl = null;
@@ -263,7 +263,7 @@ async function openExisting(file) {
   $("existingErr").textContent = "";
   const html = await file.text();
   const m = html.match(/<script type="application\/json" id="oap-state">([\s\S]*?)<\/script>/);
-  if (!m) { $("existingErr").textContent = "This file is not an Open Alert Pages page."; return; }
+  if (!m) { prior = null; $("existingErr").textContent = "This file is not an Open Alert Pages page. Open the page file you published."; return; }
   prior = JSON.parse(m[1]);
   prior._digest = await sha256(html);
   await loadTemplate(prior.template.id);
