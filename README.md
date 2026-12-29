@@ -4,6 +4,8 @@ A free, open source tool for local emergency managers. It turns the FCC's offici
 
 Status: v0.1.0, working prototype. Test it in an exercise before using it for a real alert.
 
+**Try it online:** https://sysfleets.com/open-alert-pages/ (builder and demo pages for all 18 alert types)
+
 ## What it does
 
 1. **Pick one of the 18 FCC alert types,** such as Boil water advisory or Flash flood warning.
