@@ -25,6 +25,17 @@
   .opt { background: #eef0f3; color: #3b4350; }
   .na { background: #f3f3f3; color: #666; }
   input:disabled { background: #f3f3f3; }
+  .langs { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .2rem .8rem; }
+  .langs label { font-weight: 400; display: flex; gap: .4rem; align-items: center; margin-top: .2rem; }
+  .langs input { width: auto; }
+  .small { padding: .35rem .8rem; font-size: .9rem; }
+  .warn { background: #fff8e1; border: 1px solid #e0b84c; border-radius: 8px; padding: .5rem .75rem .5rem 1.8rem; color: #5a4300; }
+  .warn:empty { display: none; }
+  .lp { border-top: 1px solid #ddd; padding: .5rem 0; }
+  .lp h3 { font-size: 1rem; margin: .3rem 0; }
+  .lp p { margin: .3rem 0 .5rem; }
+  .blank { background: #fde7e9; color: #8a1020; font-weight: 600; padding: 0 .2rem; border-radius: 3px; }
+  .over { color: #b00020; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -59,6 +70,13 @@
 </fieldset>
 
 <fieldset>
+  <legend>Languages on the page</legend>
+  <p class="hint">English is always included. Leave a language on unless you are sure nobody in your area needs it.</p>
+  <div class="langs" id="langs"></div>
+  <div class="row"><button type="button" class="small" id="langAll">All</button><button type="button" class="small" id="langNone">Only English</button></div>
+</fieldset>
+
+<fieldset>
   <legend>Status</legend>
   <label for="status">Status <span class="tag req">Required</span></label>
   <select id="status">
@@ -87,11 +105,19 @@
 </div>
 
 <h2>English text for your alert software</h2>
-<div id="wea" aria-live="polite">Build the page to see it.</div>
-<p class="hint" id="weaCount"></p>
+<div id="wea"></div>
+<p class="hint" id="weaCount" aria-live="polite"></p>
+<div class="row"><button type="button" class="small" id="copyWea">Copy English text</button></div>
+<ul class="warn" id="warnings" aria-live="polite"></ul>
 
-<h2>Preview</h2>
-<iframe id="preview" title="Page preview"></iframe>
+<h2>Live preview</h2>
+<p class="hint">Updates as you type. Blank fields are highlighted. Copy any language to paste into social media or your website.</p>
+<div class="row"><button type="button" class="small" id="copyAll">Copy all selected languages as text</button></div>
+<p class="hint" id="copyMsg" aria-live="polite"></p>
+<div id="live"></div>
+
+<h2>Built page</h2>
+<iframe id="preview" title="Built page preview"></iframe>
 
 <script src="builder.js"></script>
 </body>

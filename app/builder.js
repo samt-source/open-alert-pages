@@ -1,29 +1,33 @@
 "use strict";
 
 const LANGS = {
-  en: { name: "English", dir: "ltr" },
-  "zh-Hans": { name: "简体中文", dir: "ltr" },
-  "zh-Hant": { name: "繁體中文", dir: "ltr" },
-  fr: { name: "Français", dir: "ltr" },
-  de: { name: "Deutsch", dir: "ltr" },
-  ht: { name: "Kreyòl ayisyen", dir: "ltr" },
-  it: { name: "Italiano", dir: "ltr" },
-  ko: { name: "한국어", dir: "ltr" },
-  pt: { name: "Português", dir: "ltr" },
-  ru: { name: "Русский", dir: "ltr" },
-  es: { name: "Español", dir: "ltr" },
-  tl: { name: "Tagalog", dir: "ltr" },
-  vi: { name: "Tiếng Việt", dir: "ltr" },
-  ar: { name: "العربية", dir: "rtl" },
-  hi: { name: "हिन्दी", dir: "ltr" },
+  en: { name: "English", en: "English", dir: "ltr" },
+  "zh-Hans": { name: "简体中文", en: "Chinese (Simplified)", dir: "ltr" },
+  "zh-Hant": { name: "繁體中文", en: "Chinese (Traditional)", dir: "ltr" },
+  fr: { name: "Français", en: "French", dir: "ltr" },
+  de: { name: "Deutsch", en: "German", dir: "ltr" },
+  ht: { name: "Kreyòl ayisyen", en: "Haitian Creole", dir: "ltr" },
+  it: { name: "Italiano", en: "Italian", dir: "ltr" },
+  ko: { name: "한국어", en: "Korean", dir: "ltr" },
+  pt: { name: "Português", en: "Portuguese", dir: "ltr" },
+  ru: { name: "Русский", en: "Russian", dir: "ltr" },
+  es: { name: "Español", en: "Spanish", dir: "ltr" },
+  tl: { name: "Tagalog", en: "Tagalog", dir: "ltr" },
+  vi: { name: "Tiếng Việt", en: "Vietnamese", dir: "ltr" },
+  ar: { name: "العربية", en: "Arabic", dir: "rtl" },
+  hi: { name: "हिन्दी", en: "Hindi", dir: "ltr" },
 };
 const STATUS_LABEL = { active: "Active", updated: "Updated", lifted: "Lifted" };
-const TOOL_VERSION = "0.2.0";
+const TOOL_VERSION = "0.3.0";
 
 let index = [];
 let tpl = null;
 let prior = null;
 let built = null;
+let selected = new Set(Object.keys(LANGS));
+
+// GSM 03.38 basic character set (plus the extension table); other characters may not display on some phones
+const GSM = "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà^{}\\[~]|€";
 
 const $ = (id) => document.getElementById(id);
 
@@ -31,10 +35,11 @@ function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
-function fill(text, values, asHtml) {
+function fill(text, values, asHtml, showBlanks) {
   const map = { "SENDING AGENCY": values.agency, LOCATION: values.location, TIME: values.time, URL: values.url };
   return text.replace(/\[\s*(SENDING AGENCY|LOCATION|TIME|URL)\s*\]/g, (_, key) => {
     const v = map[key] || "";
+    if (showBlanks && !v) return asHtml ? `<span class="blank">[${key}]</span>` : `[${key}]`;
     if (key === "URL") {
       if (!v) return "";
       return asHtml ? `<a href="${esc(v)}">${esc(v)}</a>` : v;
@@ -49,6 +54,70 @@ async function loadIndex() {
   await loadTemplate(index.find((t) => t.id === "boil-water-advisory") ? "boil-water-advisory" : index[0].id);
 }
 
+function pageLangs() {
+  return tpl.languages.filter((l) => l === "en" || selected.has(l));
+}
+
+function renderLangChoices() {
+  $("langs").innerHTML = tpl.languages.filter((l) => l !== "en").map((l) =>
+    `<label><input type="checkbox" data-lang="${l}" ${selected.has(l) ? "checked" : ""}> <span>${esc(LANGS[l].en)} <span lang="${l}" dir="${LANGS[l].dir}">${esc(LANGS[l].name)}</span></span></label>`).join("");
+  for (const cb of $("langs").querySelectorAll("input")) {
+    cb.addEventListener("change", () => { cb.checked ? selected.add(cb.dataset.lang) : selected.delete(cb.dataset.lang); refresh(); });
+  }
+}
+
+function currentValues() {
+  return { agency: $("agency").value.trim(), location: $("location").value.trim(), time: $("time").value.trim(), url: $("pageurl").value.trim() };
+}
+
+function plainText(l, values) {
+  return fill(tpl.text[l], values, false, true);
+}
+
+function refresh() {
+  if (!tpl) return;
+  const values = currentValues();
+  const langs = pageLangs();
+  // English WEA text and counter
+  const wea = fill(tpl.text.en, values, false, true);
+  $("wea").textContent = wea;
+  const n = wea.length;
+  $("weaCount").innerHTML = `<span class="${n > 360 ? "over" : ""}">${n} of 360 characters</span>${n > 90 ? " (longer than the 90 character limit of older phones)" : ""}. If your alert software offers the FCC template, choose it there and use this page's address for [URL]. Free-text alerts are limited to 360 characters, so send a short message with this page's link instead.`;
+  // warnings
+  const warns = [];
+  const label = { agency: "sending agency", location: "location", time: "time" };
+  for (const f of ["agency", "location", "time"]) {
+    if (tpl.fields.includes(f) && !values[f]) warns.push(`The ${label[f]} is blank. It will show as [${({ agency: "SENDING AGENCY", location: "LOCATION", time: "TIME" })[f]}] until you fill it in.`);
+  }
+  if (!values.url) warns.push("No page address yet. The link at the end of each message will be left out.");
+  for (const note of tpl.source_notes || []) {
+    const code = note.split(":")[0];
+    if (!langs.includes(code)) continue;
+    const rest = note.slice(code.length + 1).trim();
+    warns.push(`${LANGS[code].en}: ${rest.replace(/^FCC text omits/, "the FCC's text does not include")}.`);
+  }
+  const odd = [...new Set([...wea].filter((c) => !GSM.includes(c)))];
+  if (odd.length) warns.push(`The English text contains characters some phones may not display: ${odd.map((c) => JSON.stringify(c)).join(" ")}`);
+  $("warnings").innerHTML = warns.map((w) => `<li>${esc(w)}</li>`).join("");
+  // live preview with copy buttons
+  $("live").innerHTML = langs.map((l) => `
+<div class="lp" lang="${l}" dir="${LANGS[l].dir}">
+<h3>${esc(LANGS[l].name)}${l === "en" ? "" : ` <span class="hint" lang="en">(${esc(LANGS[l].en)})</span>`}</h3>
+<p>${fill(tpl.text[l], values, true, true)}</p>
+<button type="button" class="small" data-copy="${l}" lang="en">Copy</button>
+</div>`).join("");
+}
+
+async function copyText(text, what) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const t = document.createElement("textarea");
+    t.value = text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove();
+  }
+  $("copyMsg").textContent = `Copied ${what}.`;
+}
+
 async function loadTemplate(id) {
   tpl = await (await fetch(`../templates/${id}.json`)).json();
   $("tpl").value = id;
@@ -60,6 +129,8 @@ async function loadTemplate(id) {
     tag.textContent = used ? "Required" : "Not used for this alert";
     tag.className = used ? "tag req" : "tag na";
   }
+  renderLangChoices();
+  refresh();
 }
 
 function slug(s) {
@@ -90,7 +161,7 @@ function validate() {
 function renderPage(state) {
   const values = state.values;
   const now = state.history[state.history.length - 1].at;
-  const langs = tpl.languages;
+  const langs = state.languages || tpl.languages;
   const menu = langs.map((l) => `<a href="#${l}" lang="${l}">${esc(LANGS[l].name)}</a>`).join(" ");
   const sections = langs.map((l) => `
 <section id="${l}" lang="${l}" dir="${LANGS[l].dir}">
@@ -150,12 +221,7 @@ async function build() {
   $("err").textContent = "";
   const msg = validate();
   if (msg) { $("err").textContent = msg; return; }
-  const values = {
-    agency: $("agency").value.trim(),
-    location: $("location").value.trim(),
-    time: $("time").value.trim(),
-    url: $("pageurl").value.trim(),
-  };
+  const values = currentValues();
   const status = $("status").value;
   const at = new Date().toISOString();
   const entry = { at, status, note: $("update").value.trim(), by: $("publisher").value.trim() };
@@ -165,6 +231,7 @@ async function build() {
     template: { id: tpl.id, version: tpl.source.version, source_sha256: tpl.source.sha256 },
     values,
     status,
+    languages: pageLangs(),
     history: [...(prior ? prior.history : []), entry],
     tool: `open-alert-pages ${TOOL_VERSION}`,
   };
@@ -181,16 +248,14 @@ async function build() {
     published_by: { role: entry.by },
     published_at: at,
     page_url: values.url || null,
-    languages: tpl.languages,
+    languages: state.languages,
     page_sha256: `sha256:${digest}`,
     previous_page_sha256: prior && prior._digest ? `sha256:${prior._digest}` : null,
     tool: state.tool,
   };
   built = { html, record, pageId };
   $("preview").srcdoc = html;
-  const wea = fill(tpl.text.en, values, false);
-  $("wea").textContent = wea;
-  $("weaCount").textContent = `${wea.length} characters. If your alert software offers the FCC template, choose it there and use this page's address for [URL]. Free-text alerts are limited to 360 characters, so send a short message with this page's link instead.`;
+  refresh();
   $("dlPage").disabled = false;
   $("dlRecord").disabled = false;
 }
@@ -214,9 +279,11 @@ async function openExisting(file) {
   await loadTemplate(prior.template.id);
   $("tpl").disabled = true;
   for (const f of ["agency", "location", "time"]) { $(f).value = prior.values[f] || ""; $(f).disabled = true; }
+  if (prior.languages) { selected = new Set(prior.languages); renderLangChoices(); }
   $("pageurl").value = prior.values.url || "";
   $("pageurl").disabled = true;
   $("status").value = "updated";
+  refresh();
   $("existingErr").textContent = `Loaded ${prior.page_id}, revision ${prior.history.length}. Choose Updated or Lifted and add a note.`;
 }
 
@@ -228,6 +295,17 @@ $("existing").addEventListener("change", (e) => e.target.files[0] && openExistin
 $("modeUpdate").addEventListener("change", () => { $("updateBox").hidden = false; });
 $("modeNew").addEventListener("change", () => window.location.reload());
 for (const id of ["agency", "location", "time", "publisher", "reviewed", "pageurl"]) {
-  $(id).addEventListener("input", () => { $("err").textContent = ""; });
+  $(id).addEventListener("input", () => { $("err").textContent = ""; refresh(); });
 }
+$("langAll").addEventListener("click", () => { selected = new Set(tpl.languages); renderLangChoices(); refresh(); });
+$("langNone").addEventListener("click", () => { selected = new Set(["en"]); renderLangChoices(); refresh(); });
+$("copyWea").addEventListener("click", () => copyText($("wea").textContent, "the English text"));
+$("copyAll").addEventListener("click", () => {
+  const v = currentValues();
+  copyText(pageLangs().map((l) => `${l === "en" ? "English" : `${LANGS[l].en} (${LANGS[l].name})`}\n${plainText(l, v)}`).join("\n\n"), "all selected languages");
+});
+$("live").addEventListener("click", (e) => {
+  const l = e.target.dataset && e.target.dataset.copy;
+  if (l) copyText(plainText(l, currentValues()), LANGS[l].en);
+});
 loadIndex();
