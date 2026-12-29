@@ -18,7 +18,7 @@ const LANGS = {
   hi: { name: "हिन्दी", en: "Hindi", dir: "ltr" },
 };
 const STATUS_LABEL = { active: "Active", updated: "Updated", lifted: "Lifted" };
-const TOOL_VERSION = "0.3.5";
+const TOOL_VERSION = "0.3.6";
 
 let index = [];
 let tpl = null;
@@ -248,7 +248,7 @@ async function build() {
   built = { html, record, pageId };
   refresh();
   $("err").textContent = "";
-  $("copyMsg").textContent = `Page built (revision ${record.revision}). Use Download page and Download record.`;
+  $("copyMsg").textContent = `Ready (revision ${record.revision}). Now download the page for your website and the record for your files.`;
   $("dlPage").disabled = false;
   $("dlRecord").disabled = false;
 }
