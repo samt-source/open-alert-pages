@@ -1,9 +1,6 @@
 # ASL video templates
 
-The FCC publishes American Sign Language video templates for the multilingual WEA alerts.
+Each template's `asl.video_url` links to the FCC's own American Sign Language video, taken from the FCC's multilingual WEA guidance (July 18, 2025):
+https://www.fcc.gov/sites/default/files/WEA-Multilingual-Fillable-Alert-Templates-Guidance-2025.pdf
 
-Before linking or hosting any video here:
-
-1. Record the official FCC source URL for each template.
-2. Confirm the FCC's reuse terms for the videos and note the result in the template's `asl.terms_checked` field.
-3. Prefer linking to the official FCC copy over re-hosting.
+The videos are linked, not re-hosted. The FCC's ASL template page is https://www.fcc.gov/WirelessEmergencyAlert-Templates-ASL.

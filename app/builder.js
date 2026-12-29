@@ -1,0 +1,226 @@
+"use strict";
+
+const LANGS = {
+  en: { name: "English", dir: "ltr" },
+  "zh-Hans": { name: "简体中文", dir: "ltr" },
+  "zh-Hant": { name: "繁體中文", dir: "ltr" },
+  fr: { name: "Français", dir: "ltr" },
+  de: { name: "Deutsch", dir: "ltr" },
+  ht: { name: "Kreyòl ayisyen", dir: "ltr" },
+  it: { name: "Italiano", dir: "ltr" },
+  ko: { name: "한국어", dir: "ltr" },
+  pt: { name: "Português", dir: "ltr" },
+  ru: { name: "Русский", dir: "ltr" },
+  es: { name: "Español", dir: "ltr" },
+  tl: { name: "Tagalog", dir: "ltr" },
+  vi: { name: "Tiếng Việt", dir: "ltr" },
+  ar: { name: "العربية", dir: "rtl" },
+  hi: { name: "हिन्दी", dir: "ltr" },
+};
+const STATUS_LABEL = { active: "Active", updated: "Updated", lifted: "Lifted" };
+const TOOL_VERSION = "0.1.0";
+
+let index = [];
+let tpl = null;
+let prior = null;
+let built = null;
+
+const $ = (id) => document.getElementById(id);
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function fill(text, values, asHtml) {
+  const map = { "SENDING AGENCY": values.agency, LOCATION: values.location, TIME: values.time, URL: values.url };
+  return text.replace(/\[\s*(SENDING AGENCY|LOCATION|TIME|URL)\s*\]/g, (_, key) => {
+    const v = map[key] || "";
+    if (key === "URL") {
+      if (!v) return "";
+      return asHtml ? `<a href="${esc(v)}">${esc(v)}</a>` : v;
+    }
+    return asHtml ? `<span class="fill" lang="en" dir="ltr">${esc(v)}</span>` : v;
+  }).replace(/\s+([.。])/g, "$1").trim();
+}
+
+async function loadIndex() {
+  index = await (await fetch("../templates/index.json")).json();
+  $("tpl").innerHTML = index.map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join("");
+  await loadTemplate(index.find((t) => t.id === "boil-water-advisory") ? "boil-water-advisory" : index[0].id);
+}
+
+async function loadTemplate(id) {
+  tpl = await (await fetch(`../templates/${id}.json`)).json();
+  $("tpl").value = id;
+  for (const f of ["agency", "location", "time"]) {
+    $(f).disabled = !tpl.fields.includes(f);
+    if ($(f).disabled) $(f).value = "";
+  }
+}
+
+function slug(s) {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+}
+
+async function sha256(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function validate() {
+  const missing = [];
+  for (const f of tpl.fields) {
+    if (f === "url") continue;
+    if (!$(f).value.trim()) missing.push($(f).previousElementSibling.firstChild.textContent.trim().toLowerCase());
+  }
+  if (!$("publisher").value.trim()) missing.push("published by");
+  if (missing.length) return `Enter ${missing.join(", ")} first.`;
+  const u = $("pageurl").value.trim();
+  if (u && !/^https:\/\//.test(u)) return "The page address must start with https://";
+  if (!$("reviewed").checked) return "Confirm that you checked the page before publishing.";
+  if (prior && $("status").value === "active" && prior.status !== "active") return "A lifted or updated page cannot go back to Active. Choose Updated.";
+  return "";
+}
+
+function renderPage(state) {
+  const values = state.values;
+  const now = state.history[state.history.length - 1].at;
+  const langs = tpl.languages;
+  const menu = langs.map((l) => `<a href="#${l}" lang="${l}">${esc(LANGS[l].name)}</a>`).join(" ");
+  const sections = langs.map((l) => `
+<section id="${l}" lang="${l}" dir="${LANGS[l].dir}">
+<h2>${esc(LANGS[l].name)}</h2>
+<p>${fill(tpl.text[l], values, true)}</p>
+</section>`).join("");
+  const history = state.history.slice().reverse().map((h) =>
+    `<li><time datetime="${h.at}">${esc(new Date(h.at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }))}</time>: ${esc(STATUS_LABEL[h.status])}${h.note ? ". " + esc(h.note) : ""}</li>`).join("");
+  const banner = state.status === "lifted"
+    ? `<p class="status lifted">This alert has been lifted.</p>`
+    : `<p class="status ${state.status}">Status: ${esc(STATUS_LABEL[state.status])}</p>`;
+  const latestNote = state.history[state.history.length - 1].note;
+  const data = JSON.stringify(state).replace(/</g, "\\u003c");
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(tpl.name)}: ${esc(values.location || values.agency)}</title>
+<style>
+body{font-family:system-ui,"Noto Sans",sans-serif;max-width:760px;margin:1.5rem auto;padding:0 1rem;line-height:1.6;color:#111}
+nav{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:1rem 0;padding:.75rem;background:#f3f3f3;border-radius:8px}
+nav a{font-size:1.05rem}
+.status{font-weight:700;padding:.6rem .8rem;border-radius:8px;border:2px solid #b00020;background:#fff0f0}
+.status.lifted{border-color:#1b7a3a;background:#effaf2}
+section{border-top:1px solid #ddd;padding-top:.5rem;margin-top:1rem}
+.fill{font-weight:600}
+.asl{font-size:1.1rem;font-weight:600}
+footer{margin-top:2rem;font-size:.85rem;color:#444}
+@media print{nav,.noprint{display:none}a{color:#000}}
+</style>
+</head>
+<body>
+<header>
+<h1>${esc(tpl.name)}</h1>
+${banner}
+<p>Issued by <strong>${esc(values.agency || "")}</strong>. Last updated <time datetime="${now}">${esc(new Date(now).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }))}</time>.</p>
+${latestNote ? `<p><strong>Update:</strong> <span lang="en">${esc(latestNote)}</span></p>` : ""}
+<p class="asl"><a href="${esc(tpl.asl.video_url)}">American Sign Language (ASL) video</a></p>
+</header>
+<nav aria-label="Choose your language">${menu}</nav>
+<main>${sections}
+</main>
+<section class="history" lang="en"><h2>History</h2><ul>${history}</ul></section>
+<footer lang="en">
+<p>Alert wording: official FCC Wireless Emergency Alert templates (${esc(tpl.source.version)}), unchanged. Place names and times are shown in English. Arabic and Hindi versions are not yet available on this page.</p>
+<p>Page ID ${esc(state.page_id)}. Made with <a href="https://github.com/samt-source/open-alert-pages">Open Alert Pages</a> ${TOOL_VERSION}.</p>
+<p class="noprint"><button onclick="window.print()">Print this page</button></p>
+</footer>
+<script type="application/json" id="oap-state">${data}</script>
+</body>
+</html>
+`;
+}
+
+async function build() {
+  $("err").textContent = "";
+  const msg = validate();
+  if (msg) { $("err").textContent = msg; return; }
+  const values = {
+    agency: $("agency").value.trim(),
+    location: $("location").value.trim(),
+    time: $("time").value.trim(),
+    url: $("pageurl").value.trim(),
+  };
+  const status = $("status").value;
+  const at = new Date().toISOString();
+  const entry = { at, status, note: $("update").value.trim(), by: $("publisher").value.trim() };
+  const pageId = prior ? prior.page_id : `${slug(values.agency || "agency")}-${tpl.id}-${at.slice(0, 10)}`;
+  const state = {
+    page_id: pageId,
+    template: { id: tpl.id, version: tpl.source.version, source_sha256: tpl.source.sha256 },
+    values,
+    status,
+    history: [...(prior ? prior.history : []), entry],
+    tool: `open-alert-pages ${TOOL_VERSION}`,
+  };
+  const html = renderPage(state);
+  const digest = await sha256(html);
+  const record = {
+    record_version: "0.1",
+    page_id: pageId,
+    revision: state.history.length,
+    template: state.template,
+    fields: values,
+    status,
+    note: entry.note,
+    published_by: { role: entry.by },
+    published_at: at,
+    page_url: values.url || null,
+    languages: tpl.languages,
+    page_sha256: `sha256:${digest}`,
+    previous_page_sha256: prior && prior._digest ? `sha256:${prior._digest}` : null,
+    tool: state.tool,
+  };
+  built = { html, record, pageId };
+  $("preview").srcdoc = html;
+  const wea = fill(tpl.text.en, values, false);
+  $("wea").textContent = wea;
+  $("weaCount").textContent = `${wea.length} characters. If your alert software offers the FCC template, choose it there and use this page's address for [URL]. Free-text alerts are limited to 360 characters, so send a short message with this page's link instead.`;
+  $("dlPage").disabled = false;
+  $("dlRecord").disabled = false;
+}
+
+function download(name, content, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+async function openExisting(file) {
+  $("existingErr").textContent = "";
+  const html = await file.text();
+  const m = html.match(/<script type="application\/json" id="oap-state">([\s\S]*?)<\/script>/);
+  if (!m) { $("existingErr").textContent = "This file is not an Open Alert Pages page."; return; }
+  prior = JSON.parse(m[1]);
+  prior._digest = await sha256(html);
+  await loadTemplate(prior.template.id);
+  $("tpl").disabled = true;
+  for (const f of ["agency", "location", "time"]) { $(f).value = prior.values[f] || ""; $(f).disabled = true; }
+  $("pageurl").value = prior.values.url || "";
+  $("pageurl").disabled = true;
+  $("status").value = "updated";
+  $("existingErr").textContent = `Loaded ${prior.page_id}, revision ${prior.history.length}. Choose Updated or Lifted and add a note.`;
+}
+
+$("tpl").addEventListener("change", (e) => loadTemplate(e.target.value));
+$("build").addEventListener("click", build);
+$("dlPage").addEventListener("click", () => download(`${built.pageId}.html`, built.html, "text/html"));
+$("dlRecord").addEventListener("click", () => download(`${built.pageId}.r${built.record.revision}.record.json`, JSON.stringify(built.record, null, 2), "application/json"));
+$("existing").addEventListener("change", (e) => e.target.files[0] && openExisting(e.target.files[0]));
+for (const id of ["agency", "location", "time", "publisher", "reviewed", "pageurl"]) {
+  $(id).addEventListener("input", () => { $("err").textContent = ""; });
+}
+loadIndex();

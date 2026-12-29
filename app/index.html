@@ -3,69 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open Alert Pages: create an alert page</title>
+<title>Open Alert Pages: build an alert page</title>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
-  label { display: block; margin-top: 1rem; font-weight: 600; }
-  input, select { width: 100%; padding: .5rem; font-size: 1rem; }
-  button { margin-top: 1.5rem; padding: .6rem 1.2rem; font-size: 1rem; }
-  .warn { background: #fff4e5; border: 1px solid #f0a020; padding: .75rem; margin: 1rem 0; }
-  #preview { border: 1px solid #ccc; padding: 1rem; margin-top: 1.5rem; }
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1a1a1a; }
+  h1 { font-size: 1.6rem; }
+  fieldset { border: 1px solid #ccc; border-radius: 8px; margin: 1rem 0; padding: 1rem; }
+  legend { font-weight: 600; padding: 0 .3rem; }
+  label { display: block; margin-top: .8rem; font-weight: 600; }
+  .hint { font-weight: 400; color: #555; font-size: .9rem; }
+  input, select, textarea { width: 100%; padding: .5rem; font-size: 1rem; box-sizing: border-box; }
+  .row { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
+  button { padding: .6rem 1.1rem; font-size: 1rem; cursor: pointer; }
+  .err { color: #b00020; min-height: 1.2em; }
+  .note { background: #eef5ff; border: 1px solid #9cc0f0; padding: .75rem; border-radius: 8px; }
+  #wea { font-family: ui-monospace, monospace; white-space: pre-wrap; background: #f6f6f6; padding: .75rem; border-radius: 8px; }
+  iframe { width: 100%; height: 520px; border: 1px solid #ccc; border-radius: 8px; margin-top: 1rem; }
+  .checks label { font-weight: 400; display: flex; gap: .5rem; align-items: flex-start; }
+  .checks input { width: auto; margin-top: .3rem; }
 </style>
 </head>
 <body>
-<h1>Create an alert page</h1>
-<p class="warn">Scaffold only. Template text is placeholder until imported from the official FCC files. Do not use for real alerts.</p>
+<h1>Build an alert page</h1>
+<p class="note">Uses the FCC's official Wireless Emergency Alert templates, unchanged. English plus 11 of the FCC's 13 languages (Chinese in both scripts) and an ASL video link. Arabic and Hindi are not included yet (see README). Check every page before you publish it. Your agency is responsible for its alerts.</p>
 
-<label for="tpl">Alert type</label>
-<select id="tpl"><option value="boil-water">Boil water notice</option></select>
+<fieldset>
+  <legend>Start</legend>
+  <label for="existing">Update an existing page <span class="hint">(optional: open a page you published before to change its status)</span></label>
+  <input id="existing" type="file" accept=".html,text/html">
+  <p class="err" id="existingErr" aria-live="polite"></p>
+</fieldset>
 
-<div id="fields"></div>
-<button id="build" type="button">Build page</button>
-<p id="err" role="alert" style="color:#b00020"></p>
-<div id="preview" hidden></div>
+<fieldset>
+  <legend>Alert</legend>
+  <label for="tpl">Alert type</label>
+  <select id="tpl"></select>
+  <label for="agency">Sending agency <span class="hint">(English, as it appears in the alert)</span></label>
+  <input id="agency" placeholder="Lynchburg Emergency Management" aria-describedby="err">
+  <label for="location">Location <span class="hint">(English)</span></label>
+  <input id="location" placeholder="City of Lynchburg, ZIP codes 24501 and 24504" aria-describedby="err">
+  <label for="time">Time <span class="hint">(English, for example "5 PM Friday" or "further notice")</span></label>
+  <input id="time" placeholder="further notice" aria-describedby="err">
+  <label for="pageurl">Public address of this page <span class="hint">(where you will host it; used for [URL] and the record)</span></label>
+  <input id="pageurl" placeholder="https://www.example.gov/alerts/boil-water-2027-01-15.html">
+</fieldset>
 
-<script>
-const LANG_NAMES = { en:"English", ar:"العربية", "zh-Hans":"简体中文", "zh-Hant":"繁體中文", fr:"Français", de:"Deutsch", ht:"Kreyòl ayisyen", hi:"हिन्दी", it:"Italiano", ko:"한국어", pt:"Português", ru:"Русский", es:"Español", tl:"Tagalog", vi:"Tiếng Việt" };
-let tpl = null;
+<fieldset>
+  <legend>Status</legend>
+  <label for="status">Status</label>
+  <select id="status">
+    <option value="active">Active</option>
+    <option value="updated">Updated</option>
+    <option value="lifted">Lifted</option>
+  </select>
+  <label for="update">Update note <span class="hint">(optional, shown in English only)</span></label>
+  <textarea id="update" rows="2" placeholder="Bottled water is available at Miller Park, 2402 Park Ave."></textarea>
+</fieldset>
 
-async function load(id) {
-  const res = await fetch(`../templates/${id}.json`);
-  tpl = await res.json();
-  const box = document.getElementById("fields");
-  box.innerHTML = "";
-  for (const f of tpl.fields) {
-    box.insertAdjacentHTML("beforeend",
-      `<label for="f_${f.key}">${f.label} (English)</label><input id="f_${f.key}" placeholder="${f.example || ""}">`);
-  }
-}
+<fieldset>
+  <legend>Record</legend>
+  <label for="publisher">Published by <span class="hint">(role, for the audit record)</span></label>
+  <input id="publisher" placeholder="Emergency Management Coordinator" aria-describedby="err">
+  <div class="checks">
+    <label><input type="checkbox" id="reviewed" aria-describedby="err"> I checked the English text, location, time and status before publishing.</label>
+  </div>
+</fieldset>
 
-function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+<p class="err" id="err" aria-live="polite"></p>
+<div class="row">
+  <button id="build" type="button">Build page and record</button>
+  <button id="dlPage" type="button" disabled>Download page</button>
+  <button id="dlRecord" type="button" disabled>Download record</button>
+</div>
 
-function build() {
-  const err = document.getElementById("err");
-  err.textContent = "";
-  const values = {};
-  for (const f of tpl.fields) {
-    const v = document.getElementById(`f_${f.key}`).value.trim();
-    if (!v) { err.textContent = `Enter ${f.label.toLowerCase()} first.`; return; }
-    values[f.key] = v;
-  }
-  const fill = t => t.replace(/{([a-z_]+)}/g, (_, k) => esc(values[k] ?? ""));
-  let html = `<h2>${esc(tpl.name)}</h2><p><strong>Status:</strong> Active</p>`;
-  for (const lang of tpl.languages) {
-    html += `<section lang="${lang}"><h3>${LANG_NAMES[lang]}</h3><p>${fill(esc(tpl.text[lang]))}</p></section>`;
-  }
-  if (tpl.asl && tpl.asl.video_url) html += `<p><a href="${esc(tpl.asl.video_url)}">Watch in American Sign Language</a></p>`;
-  html += `<hr><small>Made with Open Alert Pages</small>`;
-  const out = document.getElementById("preview");
-  out.innerHTML = html;
-  out.hidden = false;
-}
+<h2>English text for your alert software</h2>
+<div id="wea" aria-live="polite">Build the page to see it.</div>
+<p class="hint" id="weaCount"></p>
 
-document.getElementById("tpl").addEventListener("change", e => load(e.target.value));
-document.getElementById("build").addEventListener("click", build);
-load("boil-water");
-</script>
+<h2>Preview</h2>
+<iframe id="preview" title="Page preview"></iframe>
+
+<script src="builder.js"></script>
 </body>
 </html>

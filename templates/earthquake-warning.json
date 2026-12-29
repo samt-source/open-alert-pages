@@ -1,0 +1,56 @@
+{
+  "id": "earthquake-warning",
+  "name": "Earthquake warning",
+  "source": {
+    "publisher": "FCC",
+    "document": "Required Multilingual Wireless Emergency Alert Templates (January 8, 2025)",
+    "url": "https://www.fcc.gov/sites/default/files/FillableAlertTemplates-WEA-MultilingualOrder.pdf",
+    "sha256": "990bea536571884fbfb1e6166805757b8525c036588147ecad1374cf04e005da",
+    "version": "2025-01-08",
+    "imported": true
+  },
+  "fields": [
+    "agency",
+    "url"
+  ],
+  "languages": [
+    "en",
+    "zh-Hans",
+    "zh-Hant",
+    "fr",
+    "de",
+    "ht",
+    "it",
+    "ko",
+    "pt",
+    "ru",
+    "es",
+    "tl",
+    "vi"
+  ],
+  "excluded_languages": {
+    "ar": "PDF text layer is in visual (reversed) order",
+    "hi": "PDF text layer has broken glyph mapping"
+  },
+  "text": {
+    "en": "EARTHQUAKE DETECTED! Drop, Cover, Hold On. Protect Yourself. [SENDING AGENCY] [URL]",
+    "zh-Hans": "检测到地震！请放下手中的一切、寻求掩护、坚持住。保护好自己。[SENDING AGENCY] [URL]",
+    "zh-Hant": "偵測到地震！請放下手中的一切、尋求掩護、堅持住。保護自己。[SENDING AGENCY] [URL]",
+    "fr": "TREMBLEMENT DE TERRE DÉTECTÉ ! Baissez-vous, couvrez-vous et tenez-vous bien. Protégez-vous. [SENDING AGENCY] [URL]",
+    "de": "ERDBEBEN ERKANNT! Hinlegen, in Deckung gehen, festhalten. Schützen Sie sich. [SENDING AGENCY] [URL]",
+    "ht": "TRANBLEMAN TÈ DETEKTE! Bese, kouvri, kenbe. Pwoteje tèt ou. [SENDING AGENCY] [URL]",
+    "it": "RILEVATO TERREMOTO! Stendersi sul pavimento, coprirsi e restare sul posto. Tenersi al sicuro. [SENDING AGENCY] [URL]",
+    "ko": "지진 감지! 엎드립니다, 머리를 보호합니다, 신체를 지지합니다. 자신을 보호하십시오. [SENDING AGENCY] [URL]",
+    "pt": "TERREMOTO DETECTADO! Abaixe-se, proteja-se e aguarde. [SENDING AGENCY] [URL]",
+    "ru": "ОБНАРУЖЕНО ЗЕМЛЕТРЯСЕНИЕ. Опуститесь на четвереньки, прикройте голову и держитесь за какую-либо устойчивую конструкцию. Защитите себя. [SENDING AGENCY] [URL]",
+    "es": "¡TERREMOTO DETECTADO! Agáchese, cúbrase, agárrese, protéjase. [SENDING AGENCY] [URL]",
+    "tl": "NAKA-DETECT NG LINDOL! Umupo, Magtakip, Kumapit. Protektahan ang Iyong Sarili. [SENDING AGENCY] [URL]",
+    "vi": "Khi có ĐỘNG ĐẤT! Nằm xuống, Che chắn, Bám chặt. Tự bảo vệ [SENDING AGENCY] [URL]"
+  },
+  "source_notes": [],
+  "asl": {
+    "video_url": "https://youtu.be/s382YqfwVj0",
+    "source": "https://www.fcc.gov/sites/default/files/WEA-Multilingual-Fillable-Alert-Templates-Guidance-2025.pdf",
+    "hosting": "link only, not re-hosted"
+  }
+}

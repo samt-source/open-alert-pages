@@ -1,0 +1,74 @@
+[
+  {
+    "id": "tornado-emergency",
+    "name": "Tornado emergency"
+  },
+  {
+    "id": "tornado-warning",
+    "name": "Tornado warning"
+  },
+  {
+    "id": "flash-flood-emergency",
+    "name": "Flash flood emergency"
+  },
+  {
+    "id": "flash-flood-warning",
+    "name": "Flash flood warning"
+  },
+  {
+    "id": "severe-thunderstorm-warning",
+    "name": "Severe thunderstorm warning"
+  },
+  {
+    "id": "snow-squall-warning",
+    "name": "Snow squall warning"
+  },
+  {
+    "id": "dust-storm-warning",
+    "name": "Dust storm warning"
+  },
+  {
+    "id": "hurricane-warning",
+    "name": "Hurricane warning"
+  },
+  {
+    "id": "storm-surge-warning",
+    "name": "Storm surge warning"
+  },
+  {
+    "id": "extreme-wind-warning",
+    "name": "Extreme wind warning"
+  },
+  {
+    "id": "test-alert",
+    "name": "Test alert"
+  },
+  {
+    "id": "tsunami-warning",
+    "name": "Tsunami warning"
+  },
+  {
+    "id": "earthquake-warning",
+    "name": "Earthquake warning"
+  },
+  {
+    "id": "fire-warning",
+    "name": "Fire warning"
+  },
+  {
+    "id": "hazardous-materials-warning",
+    "name": "Hazardous materials warning"
+  },
+  {
+    "id": "avalanche-warning",
+    "name": "Avalanche warning"
+  },
+  {
+    "id": "boil-water-advisory",
+    "name": "Boil water advisory"
+  },
+  {
+    "id": "911-outage",
+    "name": "911 outage"
+  }
+]

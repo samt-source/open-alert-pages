@@ -3,47 +3,53 @@
   "$id": "https://github.com/samt-source/open-alert-pages/templates/schema.json",
   "title": "Open Alert Pages template",
   "type": "object",
-  "required": ["id", "name", "source", "fields", "languages", "text"],
+  "required": ["id", "name", "source", "fields", "languages", "text", "asl"],
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
     "name": { "type": "string" },
     "source": {
       "type": "object",
-      "required": ["publisher", "document", "version", "imported"],
+      "required": ["publisher", "document", "url", "sha256", "version", "imported"],
       "properties": {
         "publisher": { "const": "FCC" },
         "document": { "type": "string" },
         "url": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
         "version": { "type": "string" },
-        "imported": { "type": "boolean", "description": "true only when every text value was copied unchanged from the FCC file" }
+        "imported": { "const": true }
       }
     },
     "fields": {
       "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["key", "label"],
-        "properties": {
-          "key": { "type": "string", "pattern": "^[a-z_]+$" },
-          "label": { "type": "string" },
-          "example": { "type": "string" }
-        }
-      }
+      "items": { "enum": ["agency", "location", "time", "url"] }
     },
     "languages": {
       "type": "array",
-      "items": {
-        "enum": ["en", "ar", "zh-Hans", "zh-Hant", "fr", "de", "ht", "hi", "it", "ko", "pt", "ru", "es", "tl", "vi"]
-      }
+      "items": { "enum": ["en", "ar", "zh-Hans", "zh-Hant", "fr", "de", "ht", "hi", "it", "ko", "pt", "ru", "es", "tl", "vi"] }
+    },
+    "excluded_languages": {
+      "type": "object",
+      "description": "Languages left out on purpose, with the reason",
+      "additionalProperties": { "type": "string" }
     },
     "text": {
       "type": "object",
-      "description": "Template wording per language. Fill-in placeholders use {key} and stay in English.",
+      "description": "FCC wording per language, unchanged. Placeholders are the FCC's own: [SENDING AGENCY], [LOCATION], [TIME], [URL].",
       "additionalProperties": { "type": "string" }
+    },
+    "source_notes": {
+      "type": "array",
+      "description": "Differences found in the FCC source itself, for example a translation that omits a placeholder",
+      "items": { "type": "string" }
     },
     "asl": {
       "type": "object",
-      "properties": { "video_url": { "type": "string" }, "terms_checked": { "type": "boolean" } }
+      "required": ["video_url"],
+      "properties": {
+        "video_url": { "type": "string" },
+        "source": { "type": "string" },
+        "hosting": { "type": "string" }
+      }
     }
   }
 }
