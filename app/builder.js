@@ -18,7 +18,7 @@ const LANGS = {
   hi: { name: "हिन्दी", en: "Hindi", dir: "ltr" },
 };
 const STATUS_LABEL = { active: "Active", updated: "Updated", lifted: "Lifted" };
-const TOOL_VERSION = "0.3.2";
+const TOOL_VERSION = "0.3.3";
 
 let index = [];
 let tpl = null;

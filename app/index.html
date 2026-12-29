@@ -20,6 +20,10 @@
   iframe { width: 100%; height: 520px; border: 1px solid #ccc; border-radius: 8px; margin-top: 1rem; }
   .checks label { font-weight: 400; display: flex; gap: .5rem; align-items: flex-start; }
   .checks input { width: auto; margin-top: .3rem; }
+  .checks label { margin-top: .3rem; }
+  fieldset > .checks:first-of-type label:first-child { margin-top: 0; }
+  #existingErr:empty { display: none; }
+  #existingErr { margin: .5rem 0 0; }
   .tag { font-size: .75rem; font-weight: 600; padding: .05rem .4rem; border-radius: 4px; vertical-align: middle; }
   .req { background: #fde7e9; color: #8a1020; }
   .opt { background: #eef0f3; color: #3b4350; }
@@ -111,6 +115,6 @@
 <ul class="warn" id="warnings" aria-live="polite"></ul>
 <p class="hint" id="copyMsg" aria-live="polite"></p>
 
-<script src="builder.js?v=0.3.2"></script>
+<script src="builder.js?v=0.3.3"></script>
 </body>
 </html>
