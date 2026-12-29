@@ -18,7 +18,7 @@ const LANGS = {
   hi: { name: "हिन्दी", en: "Hindi", dir: "ltr" },
 };
 const STATUS_LABEL = { active: "Active", updated: "Updated", lifted: "Lifted" };
-const TOOL_VERSION = "0.3.1";
+const TOOL_VERSION = "0.3.2";
 
 let index = [];
 let tpl = null;
@@ -88,7 +88,7 @@ function refresh() {
   if (!values.url) warns.push("No page address yet. The link at the end of each message will be left out.");
   for (const note of tpl.source_notes || []) {
     const code = note.split(":")[0];
-    if (!langs.includes(code)) continue;
+    if (!langs.includes(code) || note.includes("transcribed")) continue;
     const rest = note.slice(code.length + 1).trim();
     warns.push(`${LANGS[code].en}: ${rest.replace(/^FCC text omits/, "the FCC's text does not include")}.`);
   }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Alert Pages: build an alert page</title>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1a1a1a; }
+  body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1a1a1a; }
   h1 { font-size: 1.6rem; }
   fieldset { border: 1px solid #ccc; border-radius: 8px; margin: 1rem 0; padding: 1rem; }
   legend { font-weight: 600; padding: 0 .3rem; }
@@ -25,8 +25,8 @@
   .opt { background: #eef0f3; color: #3b4350; }
   .na { background: #f3f3f3; color: #666; }
   input:disabled { background: #f3f3f3; }
-  .langs { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .2rem .8rem; }
-  .langs label { font-weight: 400; display: flex; gap: .4rem; align-items: center; margin-top: .2rem; }
+  .langs { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: .2rem .6rem; }
+  .langs label { font-weight: 400; display: flex; gap: .4rem; align-items: center; margin-top: .2rem; white-space: nowrap; font-size: .95rem; }
   .langs input { width: auto; }
   .small { padding: .35rem .8rem; font-size: .9rem; }
   .warn { background: #fff8e1; border: 1px solid #e0b84c; border-radius: 8px; padding: .5rem .75rem .5rem 1.8rem; color: #5a4300; }
@@ -111,6 +111,6 @@
 <ul class="warn" id="warnings" aria-live="polite"></ul>
 <p class="hint" id="copyMsg" aria-live="polite"></p>
 
-<script src="builder.js?v=0.3.1"></script>
+<script src="builder.js?v=0.3.2"></script>
 </body>
 </html>
