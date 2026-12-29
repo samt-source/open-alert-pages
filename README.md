@@ -2,7 +2,7 @@
 
 A free, open source tool for local emergency managers. It turns the FCC's official Wireless Emergency Alert (WEA) templates into a translated alert page that your alert can link to, keeps one link through updates until the alert is lifted, and writes an audit record of exactly what the public was shown.
 
-Status: v0.3.4, working prototype. Test it in an exercise before using it for a real alert.
+Status: v0.3.5, working prototype. Test it in an exercise before using it for a real alert.
 
 **Try it online:** https://sysfleets.com/open-alert-pages/ (builder and demo pages for all 18 alert types)
 

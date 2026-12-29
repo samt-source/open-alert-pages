@@ -18,7 +18,7 @@ const LANGS = {
   hi: { name: "हिन्दी", en: "Hindi", dir: "ltr" },
 };
 const STATUS_LABEL = { active: "Active", updated: "Updated", lifted: "Lifted" };
-const TOOL_VERSION = "0.3.4";
+const TOOL_VERSION = "0.3.5";
 
 let index = [];
 let tpl = null;
@@ -74,6 +74,9 @@ function refresh() {
   if (!tpl) return;
   const values = currentValues();
   const langs = pageLangs();
+  const others = tpl.languages.filter((l) => l !== "en");
+  $("langAll").setAttribute("aria-pressed", String(others.every((l) => selected.has(l))));
+  $("langNone").setAttribute("aria-pressed", String(others.every((l) => !selected.has(l))));
   // English WEA text and counter
   const wea = fill(tpl.text.en, values, false, true);
   $("wea").textContent = wea;
